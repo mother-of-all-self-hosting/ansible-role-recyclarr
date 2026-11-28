@@ -1,0 +1,12 @@
+{#
+SPDX-FileCopyrightText: 2026 spatterlight
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+#}
+
+server:
+  schedule:
+    cron: {{ recyclarr_settings_server_schedule_cron | to_json }}
+  # Recyclarr logs JSON when its output is not a terminal, as under systemd.
+  logging:
+    format: text

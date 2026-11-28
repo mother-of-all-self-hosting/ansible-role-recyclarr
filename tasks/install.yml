@@ -36,6 +36,15 @@
     group: "{{ recyclarr_gid }}"
   register: recyclarr_config_file_result
 
+- name: Ensure Recyclarr settings installed
+  ansible.builtin.copy:
+    content: "{{ recyclarr_settings | to_nice_yaml(indent=2, width=999999) }}"
+    dest: "{{ recyclarr_base_path }}/settings.yml"
+    mode: "0640"
+    owner: "{{ recyclarr_uid }}"
+    group: "{{ recyclarr_gid }}"
+  register: recyclarr_settings_file_result
+
 - name: Ensure Recyclarr container image is pulled via community.docker.docker_image_pull
   when: devture_systemd_docker_base_container_image_pull_method == 'ansible-module'
   community.docker.docker_image_pull:
@@ -93,6 +102,7 @@
       {{
         recyclarr_support_files_result.changed | default(false)
         or recyclarr_config_file_result.changed | default(false)
+        or recyclarr_settings_file_result.changed | default(false)
         or recyclarr_systemd_service_result.changed | default(false)
         or recyclarr_container_image_pull_result_ansible_module.changed | default(false)
         or recyclarr_container_image_pull_result_command.changed | default(false)

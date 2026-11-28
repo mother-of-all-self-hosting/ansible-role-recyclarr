@@ -162,11 +162,37 @@ recyclarr_configuration_extension: "{{ recyclarr_configuration_extension_yaml | 
 # You most likely don't need to touch this variable. Instead, see `recyclarr_configuration_yaml`.
 recyclarr_configuration: "{{ recyclarr_configuration_yaml | from_yaml | combine(recyclarr_configuration_extension, recursive=True) }}"
 
+# The schedule Recyclarr syncs on, as a cron expression (e.g. `0 4 * * *`) or a shortcut such as `@daily`.
+recyclarr_settings_server_schedule_cron: "@daily"
+
+# Default Recyclarr settings (`settings.yml`) template which covers the generic use case.
+# You can customize it by controlling the various variables inside it.
+#
+# For a more advanced customization, you can extend the default (see `recyclarr_settings_extension_yaml`)
+# or completely replace this variable with your own template.
+recyclarr_settings_yaml: "{{ lookup('template', 'templates/settings.yml.j2') }}"
+
+recyclarr_settings_extension_yaml: |
+  # Your custom YAML settings for Recyclarr go here.
+  # This configuration extends the default starting settings (`recyclarr_settings_yaml`).
+  #
+  # You can override individual variables from the default settings, or introduce new ones.
+  #
+  # If you need something more special, you can take full control by
+  # completely redefining `recyclarr_settings_yaml`.
+
+recyclarr_settings_extension: "{{ recyclarr_settings_extension_yaml | from_yaml if recyclarr_settings_extension_yaml | from_yaml is mapping else {} }}"
+
+# Holds the final Recyclarr settings (a combination of the default and its extension).
+# You most likely don't need to touch this variable. Instead, see `recyclarr_settings_yaml`.
+recyclarr_settings: "{{ recyclarr_settings_yaml | from_yaml | combine(recyclarr_settings_extension, recursive=True) }}"
+
 # Specify the timezone
 recyclarr_environment_variables_tz: "Etc/UTC"
 
-# The schedule Recyclarr syncs on, as a cron expression (e.g. `0 4 * * *`) or a shortcut such as `@daily`.
-recyclarr_environment_variables_cron_schedule: "@daily"
+# The API key of the Recyclarr server, at least 32 characters long. It is required.
+# `recyclarr` commands run with `docker exec` inside the container use it too.
+recyclarr_environment_variables_api_key: ""
 
 # Additional environment variables.
 recyclarr_environment_variables_additional_variables: ""
