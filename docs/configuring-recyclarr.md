@@ -47,6 +47,16 @@ recyclarr_enabled: true
 ########################################################################
 ```
 
+### Set the API key
+
+Recyclarr runs as a server, which needs an API key of at least 32 characters. `recyclarr` commands run inside the container use it too. To set it, add the following configuration to your `vars.yml` file. The value can be generated with `pwgen -s 64 1` or in another way.
+
+```yaml
+recyclarr_environment_variables_api_key: YOUR_API_KEY_HERE
+```
+
+**Note**: if you use the MASH playbook, this is done for you.
+
 ### Configuring Sonarr and Radarr instances
 
 Recyclarr needs at least one Sonarr or Radarr instance to sync to, with its URL and API key. You can find the API key on Sonarr and Radarr under `Settings > General` in the `Security` section.
@@ -100,7 +110,7 @@ Then use `http://sonarr:8989` and `http://radarr:7878` as `base_url` (or how you
 Recyclarr syncs once a day by default. To change that, add the following configuration to your `vars.yml` file (adapt to your needs):
 
 ```yaml
-recyclarr_environment_variables_cron_schedule: "0 4 * * *"
+recyclarr_settings_server_schedule_cron: "0 4 * * *"
 ```
 
 ### Extending the configuration
@@ -110,6 +120,7 @@ There are some additional things you may wish to configure about the service.
 Take a look at:
 
 - [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `recyclarr_configuration_extension_yaml` variable
+- [`templates/settings.yml.j2`](../templates/settings.yml.j2) for the role's `settings.yml`. You can extend it with the `recyclarr_settings_extension_yaml` variable. Refer to [this page](https://recyclarr.dev/reference/settings/) on the documentation for what it can set
 
 ## Installing
 
