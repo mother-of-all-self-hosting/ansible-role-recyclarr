@@ -23,7 +23,7 @@ recyclarr_base_path: "/{{ recyclarr_identifier }}"
 recyclarr_data_path: "{{ recyclarr_base_path }}/data"
 
 # renovate: datasource=docker depName=ghcr.io/recyclarr/recyclarr versioning=semver
-recyclarr_version: 8.8.1
+recyclarr_version: 9.0.0
 
 recyclarr_uid: ""
 recyclarr_gid: ""
