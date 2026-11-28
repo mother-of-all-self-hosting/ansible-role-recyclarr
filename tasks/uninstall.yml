@@ -65,6 +65,7 @@
               {{ recyclarr_container_network }}
           register: recyclarr_network_deletion_result
           changed_when: recyclarr_container_network in recyclarr_network_deletion_result.stdout
+          failed_when: recyclarr_network_deletion_result.rc != 0 and 'not found' not in recyclarr_network_deletion_result.stderr
 
 - name: Check existence of Recyclarr data path
   ansible.builtin.stat:
