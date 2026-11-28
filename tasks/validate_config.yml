@@ -12,7 +12,6 @@
   with_items:
     - recyclarr_uid
     - recyclarr_gid
-    - recyclarr_container_network
     - recyclarr_environment_variables_cron_schedule
 
 - name: Fail if Recyclarr's Sonarr or Radarr instances are not a mapping
