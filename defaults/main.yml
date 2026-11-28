@@ -65,6 +65,12 @@ recyclarr_container_extra_arguments: "{{ recyclarr_container_extra_arguments_aut
 recyclarr_container_extra_arguments_auto: []
 recyclarr_container_extra_arguments_custom: []
 
+# A list of extra arguments to pass to the process inside the container
+# Example: ['--SOME_ARGUMENT']
+recyclarr_process_extra_arguments: "{{ recyclarr_process_extra_arguments_auto + recyclarr_process_extra_arguments_custom }}"
+recyclarr_process_extra_arguments_auto: []
+recyclarr_process_extra_arguments_custom: []
+
 # List of systemd services that the Recyclarr systemd service depends on
 recyclarr_systemd_required_services_list: "{{ (recyclarr_systemd_required_services_list_default + recyclarr_systemd_required_services_list_auto + recyclarr_systemd_required_services_list_custom) | unique }}"
 recyclarr_systemd_required_services_list_default: "{{ [devture_systemd_docker_base_docker_service_name] if devture_systemd_docker_base_docker_service_name else [] }}"

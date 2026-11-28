@@ -38,7 +38,10 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       {% for arg in recyclarr_container_extra_arguments %}
       {{ arg }} \
       {% endfor %}
-      {{ recyclarr_container_image }}
+      {{ recyclarr_container_image }} \
+      {% for arg in recyclarr_process_extra_arguments %}
+      {{ arg }} \
+      {% endfor %}
 
 {% if recyclarr_container_network != 'host' %}
 {% for network in recyclarr_container_additional_networks %}
