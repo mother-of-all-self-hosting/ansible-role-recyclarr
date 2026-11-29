@@ -105,5 +105,7 @@
         or recyclarr_settings_file_result.changed | default(false)
         or recyclarr_container_image_pull_result_ansible_module.changed | default(false)
         or recyclarr_container_image_pull_result_command.changed | default(false)
+        or recyclarr_network_creation_result_ansible_module.changed | default(false)
+        or recyclarr_network_creation_result_command.changed | default(false)
         or recyclarr_systemd_service_result.changed | default(false)
       }}
