@@ -96,6 +96,9 @@
     mode: "0644"
   register: recyclarr_systemd_service_result
 
+- name: Determine whether Recyclarr container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Recyclarr needs a restart
   ansible.builtin.set_fact:
     recyclarr_restart_necessary: >-
@@ -108,4 +111,5 @@
         or recyclarr_network_creation_result_ansible_module.changed | default(false)
         or recyclarr_network_creation_result_command.changed | default(false)
         or recyclarr_systemd_service_result.changed | default(false)
+        or recyclarr_container_stale | bool
       }}
