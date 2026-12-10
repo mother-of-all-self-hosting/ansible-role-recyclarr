@@ -188,7 +188,7 @@ recyclarr_settings_extension: "{{ recyclarr_settings_extension_yaml | from_yaml 
 recyclarr_settings: "{{ recyclarr_settings_yaml | from_yaml | combine(recyclarr_settings_extension, recursive=True) }}"
 
 # Specify the timezone
-recyclarr_environment_variables_tz: "Etc/UTC"
+recyclarr_environment_variables_tz: UTC
 
 # The API key of the Recyclarr server, at least 32 characters long. It is required.
 # `recyclarr` commands run with `docker exec` inside the container use it too.
