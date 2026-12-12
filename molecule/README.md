@@ -43,13 +43,17 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
 Tests a standard Recyclarr installation, syncing to a real Sonarr which the scenario starts on a container network of its own.
 
 The scenario configures Recyclarr with values it would not pick by itself, so that every assertion is attributable to the role: a uid that is not the image's own, a timezone that is neither the role's default nor the test host's, and a schedule of every minute rather than daily. It then removes a custom format of the TRaSH Guides from Sonarr and puts back Sonarr's own season folder format, in case an earlier run left them, and waits for the scheduled sync to create that custom format again and to set the season folder format that only the configuration extension asks for.
+
+### `default-stale-container`
+
+Tests that Recyclarr is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
