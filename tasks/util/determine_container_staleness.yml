@@ -59,6 +59,8 @@
       loop:
         - "{{ recyclarr_base_path }}/env"
         - "{{ recyclarr_base_path }}/labels"
+        - "{{ recyclarr_base_path }}/recyclarr.yml"
+        - "{{ recyclarr_base_path }}/settings.yml"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ recyclarr_identifier }}.service"
 
 - name: Determine whether Recyclarr container is stale
