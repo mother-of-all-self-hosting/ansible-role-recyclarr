@@ -24,6 +24,13 @@
     - recyclarr_environment_variables_api_key
     - recyclarr_settings_server_schedule_cron
 
+- name: Fail if Recyclarr architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ recyclarr_architecture }}`) which is not currently supported.
+      This Recyclarr role also does not support self-building yet, so it's not possible to make use of it.
+  when: "recyclarr_architecture not in ['amd64', 'arm32', 'arm64']"
+
 # Recyclarr refuses to start with a shorter key, which only shows up in its logs.
 - name: Fail if the Recyclarr API key is too short
   ansible.builtin.fail:
